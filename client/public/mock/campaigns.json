@@ -1,0 +1,80 @@
+{
+  "campaigns": [
+    {
+      "id": "c001",
+      "name": "Lumiere Summer Launch",
+      "client": "Lumiere Skincare",
+      "status": "active",
+      "budget": 50000,
+      "spend": 32450,
+      "impressions": 2400000,
+      "clicks": 48000,
+      "conversions": 1200
+    },
+    {
+      "id": "c002",
+      "name": "Nordic Trails Q2",
+      "client": "Arctic Outfitters",
+      "status": "active",
+      "budget": 120000,
+      "spend": 108900,
+      "impressions": 5100000,
+      "clicks": 61200,
+      "conversions": 890
+    },
+    {
+      "id": "c003",
+      "name": "PixelForge Rebrand",
+      "client": "PixelForge Games",
+      "status": "paused",
+      "budget": 75000,
+      "spend": 22100,
+      "impressions": 980000,
+      "clicks": 12100,
+      "conversions": 210
+    },
+    {
+      "id": "c004",
+      "name": "Harbor Estates Luxury",
+      "client": "Harbor Estates",
+      "status": "completed",
+      "budget": 200000,
+      "spend": 198400,
+      "impressions": 8900000,
+      "clicks": 133500,
+      "conversions": 640
+    }
+  ],
+  "dailyTrend": [
+    { "date": "2026-03-04", "impressions": 520000, "clicks": 9800 },
+    { "date": "2026-03-05", "impressions": 540000, "clicks": 10100 },
+    { "date": "2026-03-06", "impressions": 498000, "clicks": 9400 },
+    { "date": "2026-03-07", "impressions": 610000, "clicks": 11200 },
+    { "date": "2026-03-08", "impressions": 580000, "clicks": 10800 },
+    { "date": "2026-03-09", "impressions": 602000, "clicks": 11050 },
+    { "date": "2026-03-10", "impressions": 625000, "clicks": 11520 },
+    { "date": "2026-03-11", "impressions": 590000, "clicks": 10900 },
+    { "date": "2026-03-12", "impressions": 640000, "clicks": 11800 },
+    { "date": "2026-03-13", "impressions": 660000, "clicks": 12100 },
+    { "date": "2026-03-14", "impressions": 630000, "clicks": 11650 },
+    { "date": "2026-03-15", "impressions": 655000, "clicks": 11980 },
+    { "date": "2026-03-16", "impressions": 670000, "clicks": 12240 },
+    { "date": "2026-03-17", "impressions": 690000, "clicks": 12500 },
+    { "date": "2026-03-18", "impressions": 710000, "clicks": 12800 },
+    { "date": "2026-03-19", "impressions": 685000, "clicks": 12400 },
+    { "date": "2026-03-20", "impressions": 702000, "clicks": 12650 },
+    { "date": "2026-03-21", "impressions": 720000, "clicks": 12900 },
+    { "date": "2026-03-22", "impressions": 735000, "clicks": 13100 },
+    { "date": "2026-03-23", "impressions": 748000, "clicks": 13320 },
+    { "date": "2026-03-24", "impressions": 760000, "clicks": 13500 },
+    { "date": "2026-03-25", "impressions": 770000, "clicks": 13680 },
+    { "date": "2026-03-26", "impressions": 755000, "clicks": 13450 },
+    { "date": "2026-03-27", "impressions": 780000, "clicks": 13800 },
+    { "date": "2026-03-28", "impressions": 795000, "clicks": 13950 },
+    { "date": "2026-03-29", "impressions": 810000, "clicks": 14100 },
+    { "date": "2026-03-30", "impressions": 825000, "clicks": 14280 },
+    { "date": "2026-03-31", "impressions": 840000, "clicks": 14450 },
+    { "date": "2026-04-01", "impressions": 855000, "clicks": 14600 },
+    { "date": "2026-04-02", "impressions": 870000, "clicks": 14820 }
+  ]
+}

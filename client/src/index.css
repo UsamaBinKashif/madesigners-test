@@ -1,0 +1,15 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  @apply font-body text-md-ink bg-md-mist dark:bg-md-ink dark:text-md-mist min-h-screen;
+}

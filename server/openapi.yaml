@@ -1,0 +1,480 @@
+openapi: 3.0.3
+info:
+  title: Maddesigner API
+  version: 1.0.0
+  description: Campaign management, AI generation, and notifications for Maddesigner.
+servers:
+  - url: http://localhost:3001/api
+    description: Local
+paths:
+  /health:
+    get:
+      summary: Health check
+      responses:
+        "200":
+          description: OK
+  /auth/login:
+    post:
+      summary: JWT login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email: { type: string, format: email }
+                password: { type: string }
+      responses:
+        "200":
+          description: Token
+        "401":
+          description: Invalid credentials
+  /campaigns:
+    get:
+      summary: List campaigns
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: query
+          name: page
+          schema: { type: integer, default: 1 }
+        - in: query
+          name: pageSize
+          schema: { type: integer, default: 20 }
+        - in: query
+          name: status
+          schema: { type: string, enum: [active, paused, completed, draft] }
+        - in: query
+          name: client
+          schema: { type: string }
+        - in: query
+          name: clientId
+          schema: { type: string, format: uuid }
+        - in: query
+          name: q
+          schema: { type: string }
+        - in: query
+          name: sort
+          schema: { type: string, enum: [name, client, status, budget, spend, createdAt] }
+        - in: query
+          name: order
+          schema: { type: string, enum: [asc, desc] }
+      responses:
+        "200":
+          description: Paginated campaigns
+    post:
+      summary: Create campaign
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/CampaignInput" }
+      responses:
+        "201":
+          description: Created
+  /campaigns/{id}:
+    get:
+      summary: Get campaign with daily trend
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200":
+          description: Campaign
+        "404":
+          description: Not found
+    put:
+      summary: Update campaign
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/CampaignInputPartial" }
+      responses:
+        "200":
+          description: Updated
+    delete:
+      summary: Soft delete campaign
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200":
+          description: Soft deleted
+  /analytics/daily-trend:
+    get:
+      summary: Aggregated daily impressions/clicks
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: query
+          name: from
+          schema: { type: string, format: date }
+        - in: query
+          name: to
+          schema: { type: string, format: date }
+      responses:
+        "200":
+          description: Trend points
+  /generate/copy:
+    post:
+      summary: Stream ad copy (SSE)
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [product, tone, platform, word_limit]
+              properties:
+                product: { type: string }
+                tone: { type: string }
+                platform: { type: string }
+                word_limit: { type: integer }
+      responses:
+        "200":
+          description: text/event-stream
+  /generate/social:
+    post:
+      summary: Five social captions
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [platform, campaign_goal, brand_voice]
+              properties:
+                platform: { type: string }
+                campaign_goal: { type: string }
+                brand_voice: { type: string }
+      responses:
+        "200":
+          description: Captions JSON
+  /generate/hashtags:
+    post:
+      summary: Ten hashtags
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [content, industry]
+              properties:
+                content: { type: string }
+                industry: { type: string }
+      responses:
+        "200":
+          description: Hashtags JSON
+  /briefs/generate:
+    post:
+      summary: Creative direction from brief (Gemini JSON)
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - clientName
+                - industry
+                - website
+                - competitors
+                - objective
+                - audience
+                - budget
+                - tone
+                - imageryStyle
+                - colorDirection
+                - dosAndDonts
+      responses:
+        "200":
+          description: Saved brief id + structured creative direction
+  /briefs:
+    get:
+      summary: List saved creative briefs
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: query
+          name: limit
+          schema: { type: integer, default: 50 }
+      responses:
+        "200":
+          description: Brief summaries
+  /briefs/{id}:
+    get:
+      summary: Get saved brief with form + AI output
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200":
+          description: Brief detail
+        "404":
+          description: Not found
+    delete:
+      summary: Delete saved brief
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "204":
+          description: Deleted
+        "404":
+          description: Not found
+  /clients:
+    get:
+      summary: List clients
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: query
+          name: page
+          schema: { type: integer, default: 1 }
+        - in: query
+          name: pageSize
+          schema: { type: integer, default: 50 }
+        - in: query
+          name: q
+          schema: { type: string }
+      responses:
+        "200":
+          description: Paginated clients
+    post:
+      summary: Create client
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ClientInput" }
+      responses:
+        "201":
+          description: Created
+        "409":
+          description: Duplicate name
+  /clients/{id}:
+    get:
+      summary: Get client
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200":
+          description: Client
+        "404":
+          description: Not found
+    patch:
+      summary: Update client
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ClientInputPartial" }
+      responses:
+        "200":
+          description: Updated
+    delete:
+      summary: Soft-delete (archive) client
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200":
+          description: Archived
+        "409":
+          description: Has active campaigns
+  /settings/me:
+    get:
+      summary: Current user settings
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200":
+          description: Email + settings JSON + createdAt
+    patch:
+      summary: Merge user settings
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                settings:
+                  type: object
+                  additionalProperties: true
+      responses:
+        "200":
+          description: Updated email + settings
+  /alert-rules:
+    get:
+      summary: List alert rules
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: query
+          name: campaignId
+          schema: { type: string, format: uuid }
+      responses:
+        "200":
+          description: Rules
+    post:
+      summary: Create alert rule
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [campaignId, metric, operator, threshold]
+              properties:
+                campaignId: { type: string, format: uuid }
+                metric: { type: string, enum: [ctr, spend_ratio] }
+                operator: { type: string, enum: [lt, gt] }
+                threshold: { type: number }
+                enabled: { type: boolean }
+      responses:
+        "201":
+          description: Created
+  /alert-rules/{id}:
+    patch:
+      summary: Update alert rule
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                metric: { type: string }
+                operator: { type: string }
+                threshold: { type: number }
+                enabled: { type: boolean }
+      responses:
+        "200":
+          description: Updated
+    delete:
+      summary: Delete alert rule
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "204":
+          description: Deleted
+  /notifications:
+    get:
+      summary: Alert history
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: query
+          name: limit
+          schema: { type: integer, default: 50 }
+      responses:
+        "200":
+          description: Notifications + unreadCount
+  /notifications/{id}/read:
+    patch:
+      summary: Mark notification read
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200":
+          description: Updated
+  /notifications/read-all:
+    post:
+      summary: Mark all read
+      security: [{ bearerAuth: [] }]
+      responses:
+        "200":
+          description: OK
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    CampaignInput:
+      type: object
+      required: [name, clientId, status, budget]
+      properties:
+        name: { type: string }
+        clientId: { type: string, format: uuid }
+        status: { type: string, enum: [active, paused, completed, draft] }
+        budget: { type: number }
+        spend: { type: number }
+        impressions: { type: integer }
+        clicks: { type: integer }
+        conversions: { type: integer }
+    CampaignInputPartial:
+      type: object
+      properties:
+        name: { type: string }
+        clientId: { type: string, format: uuid }
+        status: { type: string, enum: [active, paused, completed, draft] }
+        budget: { type: number }
+        spend: { type: number }
+        impressions: { type: integer }
+        clicks: { type: integer }
+        conversions: { type: integer }
+    ClientInput:
+      type: object
+      required: [name]
+      properties:
+        name: { type: string }
+        industry: { type: string, nullable: true }
+        website: { type: string, nullable: true }
+        notes: { type: string, nullable: true }
+    ClientInputPartial:
+      type: object
+      properties:
+        name: { type: string }
+        industry: { type: string, nullable: true }
+        website: { type: string, nullable: true }
+        notes: { type: string, nullable: true }

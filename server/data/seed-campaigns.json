@@ -1,0 +1,44 @@
+{
+  "campaigns": [
+    {
+      "name": "Lumiere Summer Launch",
+      "client": "Lumiere Skincare",
+      "status": "active",
+      "budget": 50000,
+      "spend": 32450,
+      "impressions": 2400000,
+      "clicks": 48000,
+      "conversions": 1200
+    },
+    {
+      "name": "Nordic Trails Q2",
+      "client": "Arctic Outfitters",
+      "status": "active",
+      "budget": 120000,
+      "spend": 108900,
+      "impressions": 5100000,
+      "clicks": 61200,
+      "conversions": 890
+    },
+    {
+      "name": "PixelForge Rebrand",
+      "client": "PixelForge Games",
+      "status": "paused",
+      "budget": 75000,
+      "spend": 22100,
+      "impressions": 980000,
+      "clicks": 12100,
+      "conversions": 210
+    },
+    {
+      "name": "Harbor Estates Luxury",
+      "client": "Harbor Estates",
+      "status": "completed",
+      "budget": 200000,
+      "spend": 198400,
+      "impressions": 8900000,
+      "clicks": 133500,
+      "conversions": 640
+    }
+  ]
+}
